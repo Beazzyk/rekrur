@@ -1,0 +1,21 @@
+## Project: Tyre Report Form
+
+### Code style
+- TypeScript strict mode, no `any`
+- Functional components only, no class components
+- Named exports for all components (no default export in components)
+- Co-locate component types at the top of the file
+
+### Naming
+- Components: PascalCase files and exports
+- Hooks/utils: camelCase
+- Constants: UPPER_SNAKE_CASE
+
+### Forms
+- Always use `useFormContext` in child components (not prop drilling)
+- Always use Zod schema as single source of truth for validation
+- Field errors via `<FieldError>` component, not inline
+
+### Security
+- Never add RLS SELECT policy for anon role
+- Never log Supabase errors with sensitive data to console
