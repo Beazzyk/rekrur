@@ -25,8 +25,7 @@ export function VehicleSection() {
         <span className="section-rule" />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0,1fr))', gap: 14 }}
-        className="vehicle-grid">
+      <div className="vehicle-grid">
 
         <Controller
           control={control}
@@ -59,7 +58,7 @@ export function VehicleSection() {
           )}
         />
 
-        <div style={{ gridColumn: 'span 2' }}>
+        <div className="vehicle-full-row">
           <div className={`field ${vinValue ? 'has-value' : ''} ${errors.vin ? 'error' : ''}`}>
             <input
               {...register('vin')}
@@ -83,7 +82,7 @@ export function VehicleSection() {
           <FieldError message={errors.vin?.message} />
         </div>
 
-        <div style={{ gridColumn: 'span 2' }}>
+        <div className="vehicle-full-row">
           <div className={`field ${watch('reporter_email') ? 'has-value' : ''} ${errors.reporter_email ? 'error' : ''}`}>
             <input
               {...register('reporter_email')}

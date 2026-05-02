@@ -115,7 +115,7 @@ Lepsza ergonomia (jedno kliknięcie), szczególnie na mobile.
 - Generowanie PDF raportu
 - Monitoring błędów (Sentry + React Error Boundary)
 - Audit log z IP i timestampem
-
+- Dodanie panelu administracyjnego do wglądu wysłanych formularzy przez osobe nadzorująca.
 ---
 
 ## Świadome uproszczenia
@@ -126,6 +126,7 @@ Lepsza ergonomia (jedno kliknięcie), szczególnie na mobile.
 - Brak paginacji / dashboardu
 - Brak walidacji checksumy VIN (tylko format 17 znaków)
 - Stan lokalny zamiast Redux/Zustand — zbędne przy tym zakresie
+
 
 ---
 

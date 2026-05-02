@@ -129,7 +129,7 @@ export default function App() {
     <div className="grid-backdrop" style={{ minHeight: '100vh', position: 'relative' }}>
       <AppHeader onLoadSample={loadSample} />
 
-      <main style={{ maxWidth: 1280, margin: '0 auto', padding: '32px 24px 120px', position: 'relative', zIndex: 1 }}>
+      <main className="main-content" style={{ position: 'relative', zIndex: 1 }}>
         {/* Page title */}
         <div style={{ marginBottom: 28, opacity: 0, animation: 'fadeInUp 500ms ease-out forwards' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
@@ -138,7 +138,7 @@ export default function App() {
               · {new Date().toLocaleDateString('pl-PL', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()}
             </span>
           </div>
-          <h1 className="font-display" style={{ fontSize: 36, margin: 0, fontWeight: 700, lineHeight: 1.1, color: 'var(--text)' }}>
+          <h1 className="font-display page-title" style={{ margin: 0, fontWeight: 700, lineHeight: 1.1, color: 'var(--text)' }}>
             Inspekcja stanu opon
           </h1>
           <p style={{ color: 'var(--text-2)', fontSize: 15, marginTop: 10, maxWidth: 640 }}>
@@ -267,7 +267,7 @@ interface HeaderProps {
 function AppHeader({ onLoadSample, compact }: HeaderProps) {
   return (
     <header className="mc-header">
-      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 16 }}>
+      <div className="mc-header-inner">
         <div className="brand-mark">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
             <circle cx="12" cy="12" r="9.5" stroke="url(#bg1)" strokeWidth="1.5"/>

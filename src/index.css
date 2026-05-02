@@ -385,6 +385,25 @@ body {
   color: var(--text);
 }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(var(--accent-rgb), 0.4); }
+.btn-copy-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: #93c5fd;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.btn-copy-all:hover { background: rgba(var(--accent-rgb), 0.15); border-color: rgba(var(--accent-rgb), 0.45); }
+.btn-copy-all.copied { border-color: rgba(var(--success-rgb), 0.35); background: rgba(var(--success-rgb), 0.1); color: #86efac; }
 
 /* ===== Banners ===== */
 .banner {
@@ -484,18 +503,78 @@ body {
   align-items: start;
   padding: 20px 0;
 }
-.car-diagram-mobile {
-  display: none;
+
+/* Tile slots — CSS classes so breakpoint overrides work correctly */
+.tire-slot-fl { grid-column: 1; grid-row: 1; }
+.tire-slot-fr { grid-column: 3; grid-row: 1; }
+.tire-slot-rl { grid-column: 1; grid-row: 2; }
+.tire-slot-rr { grid-column: 3; grid-row: 2; }
+
+.car-silhouette-col {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 220px;
+  height: 660px;
+  position: relative;
 }
+
 @media (max-width: 900px) {
-  .car-diagram {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-  }
+  .car-diagram { grid-template-columns: 1fr 1fr; gap: 16px; }
   .car-silhouette-col { display: none; }
+  .tire-slot-fl { grid-column: 1; grid-row: 1; }
+  .tire-slot-fr { grid-column: 2; grid-row: 1; }
+  .tire-slot-rl { grid-column: 1; grid-row: 2; }
+  .tire-slot-rr { grid-column: 2; grid-row: 2; }
 }
+
 @media (max-width: 600px) {
-  .car-diagram { grid-template-columns: 1fr; }
+  .car-diagram { grid-template-columns: 1fr; gap: 12px; padding: 12px 0; }
+  .tire-slot-fl { grid-column: 1; grid-row: 1; }
+  .tire-slot-fr { grid-column: 1; grid-row: 2; }
+  .tire-slot-rl { grid-column: 1; grid-row: 3; }
+  .tire-slot-rr { grid-column: 1; grid-row: 4; }
+}
+
+/* ===== Vehicle section grid ===== */
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.vehicle-full-row { grid-column: 1 / -1; }
+
+@media (max-width: 600px) {
+  .vehicle-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== Responsive layout helpers ===== */
+.mc-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.main-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 120px;
+}
+
+.page-title { font-size: 36px; }
+
+@media (max-width: 768px) {
+  .mc-header-inner { padding: 12px 16px; }
+  .main-content { padding: 24px 16px 80px; }
+  .page-title { font-size: 26px; }
+}
+
+@media (max-width: 480px) {
+  .mc-header-inner { gap: 10px; }
+  .page-title { font-size: 22px; }
+  .section-label-extra { display: none; }
 }
 
 /* ===== Misc ===== */

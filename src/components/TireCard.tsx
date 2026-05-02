@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { useFormContext, Controller } from 'react-hook-form'
 import type { ReportSchema } from '../lib/schema'
+import { TIRE_POSITIONS } from '../types'
 import type { TirePosition } from '../types'
 import { getTreadStatus } from '../lib/validators'
 import { StarRating } from './ui/StarRating'
@@ -19,8 +21,21 @@ export function TireCard({ position, label, animDelay = 0 }: Props) {
     register,
     watch,
     control,
+    getValues,
+    setValue,
     formState: { errors },
   } = useFormContext<ReportSchema>()
+
+  const [copied, setCopied] = useState(false)
+
+  const handleCopyToAll = () => {
+    const current = getValues(`tires.${position}`)
+    TIRE_POSITIONS.forEach(({ id }) => {
+      setValue(`tires.${id}`, { ...current }, { shouldDirty: true })
+    })
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1600)
+  }
 
   const prefix = `tires.${position}` as const
   const tireErrors = errors.tires?.[position]
@@ -37,6 +52,7 @@ export function TireCard({ position, label, animDelay = 0 }: Props) {
   const treadFieldCls = treadDanger ? 'tread-danger' : treadWarn ? 'tread-warn' : ''
 
   const notesValue = watch(`tires.${position}.notes`) || ''
+  const hasData = !!watch(`tires.${position}.tire_brand`)
 
   return (
     <div
@@ -52,12 +68,39 @@ export function TireCard({ position, label, animDelay = 0 }: Props) {
           <span className="dot" />
           <span>{position} · {label}</span>
         </div>
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
-          style={{ color: 'rgba(255,255,255,0.18)' }} aria-hidden="true">
-          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6"/>
-          <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.4"/>
-          <path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-        </svg>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          {hasData && (
+            <button
+              type="button"
+              className={`btn-copy-all${copied ? ' copied' : ''}`}
+              onClick={handleCopyToAll}
+              title="Kopiuj dane tej opony do wszystkich kół"
+            >
+              {copied ? (
+                <>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Skopiowano
+                </>
+              ) : (
+                <>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" strokeWidth="1.6"/>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="currentColor" strokeWidth="1.6"/>
+                  </svg>
+                  Do wszystkich
+                </>
+              )}
+            </button>
+          )}
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+            style={{ color: 'rgba(255,255,255,0.18)' }} aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6"/>
+            <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.4"/>
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
+          </svg>
+        </div>
       </div>
 
       <div style={{ display: 'grid', gap: 10 }}>
